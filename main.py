@@ -1,3 +1,6 @@
+# =====================================================================
+# MILIK ARIF (0110226067) - Class OOP, Tambah Produk & Transaksi Stok
+# =====================================================================
 class Produk:
     """Representasi barang di inventaris toko."""
 
@@ -194,3 +197,4 @@ def proses_transaksi_stok(
         }
     )
     return True, f"Transaksi {jenis_bersih} untuk {target.nama} berhasil dicatat."
+
