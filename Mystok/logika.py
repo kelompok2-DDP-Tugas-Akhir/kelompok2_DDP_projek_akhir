@@ -1,9 +1,4 @@
-"""
-Modul logika inventaris stok toko - Mystok
-Penyimpanan berbasis list/dictionary (tanpa SQLite) agar kompatibel dengan Streamlit Community Cloud.
-"""
-
-from datetime import datetime
+import datetime
 
 
 def rupiah(nilai: float | int) -> str:
@@ -13,7 +8,7 @@ def rupiah(nilai: float | int) -> str:
 
 def waktu_sekarang() -> str:
     """Ambil timestamp transaksi."""
-    return datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    return datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 
 
 # =====================================================================
