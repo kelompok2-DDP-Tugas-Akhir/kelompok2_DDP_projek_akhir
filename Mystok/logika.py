@@ -272,3 +272,33 @@ def proses_transaksi_stok(
     )
     return True, f"Transaksi {jenis_bersih} untuk {target.nama} berhasil dicatat."
 
+# =====================================================================
+# MILIK AULIA (0110226111) - Cek Stok Menipis & Valuasi Inventaris
+# =====================================================================
+def cek_stok_menipis(daftar_produk: list) -> list:
+    """Kembalikan daftar produk yang stoknya menipis atau habis."""
+    menipis = []
+    for produk in daftar_produk:
+        if produk.stok <= produk.stok_minimum:
+            menipis.append(produk)
+    return menipis
+
+
+def hitung_valuasi_inventaris(daftar_produk: list) -> dict:
+    """Hitung ringkasan unit, nilai modal, dan potensi nilai jual."""
+    total_jenis = len(daftar_produk)
+    total_unit = 0
+    total_modal = 0
+    total_potensi_jual = 0
+
+    for produk in daftar_produk:
+        total_unit += produk.stok
+        total_modal += produk.nilai_modal()
+        total_potensi_jual += produk.nilai_jual()
+
+    return {
+        "total_jenis": total_jenis,
+        "total_unit": total_unit,
+        "total_modal": total_modal,
+        "total_potensi_jual": total_potensi_jual,
+    }
