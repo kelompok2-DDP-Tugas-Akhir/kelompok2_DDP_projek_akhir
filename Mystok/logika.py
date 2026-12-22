@@ -78,7 +78,7 @@ def cari_produk_rekursif(
 class Produk:
     """Representasi barang di inventaris toko."""
 
-    def _init_(
+    def __init__(
         self,
         kode: str,
         nama: str,
@@ -129,7 +129,7 @@ class Produk:
 class ProdukKedaluwarsa(Produk):
     """Turunan Produk untuk barang yang memiliki tanggal kedaluwarsa."""
 
-    def _init_(
+    def __init__(
         self,
         kode: str,
         nama: str,
@@ -141,7 +141,7 @@ class ProdukKedaluwarsa(Produk):
         stok: int = 0,
         stok_minimum: int = 5,
     ):
-        super()._init_(
+        super().__init__(
             kode=kode,
             nama=nama,
             kategori=kategori,
