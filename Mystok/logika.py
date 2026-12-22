@@ -186,11 +186,13 @@ def tambah_produk(
     if not valid:
         return False, pesan
 
-    if tanggal_kedaluwarsa.strip():
+    exp_str = (tanggal_kedaluwarsa or "").strip()
+
+    if exp_str:
         produk = ProdukKedaluwarsa(
             kode=kode,
             nama=nama,
-            tanggal_kedaluwarsa=tanggal_kedaluwarsa,
+            tanggal_kedaluwarsa=exp_str,
             kategori=kategori,
             satuan=satuan,
             harga_beli=harga_beli,
